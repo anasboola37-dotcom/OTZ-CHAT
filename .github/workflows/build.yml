@@ -7,12 +7,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Extract Android project
         run: unzip -q OTZ_CHAT_Android_Project.zip -d project
+
+      - name: Add updated Gradle config
+        run: |
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
+          cp app-build.gradle.kts "$PROJECT_DIR/app/build.gradle.kts"
 
       - name: Add Firebase configuration
         run: |
