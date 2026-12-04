@@ -1,3 +1,4 @@
+
 name: Build OTZ CHAT APK
 
 on:
@@ -11,14 +12,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract Android project
+        run: unzip -q OTZ_CHAT_Android_Project.zip -d project
+
+      - name: Add Firebase configuration
         run: |
-          unzip -q OTZ_CHAT_Android_Project.zip -d project
-          find project -name settings.gradle.kts -print
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
+          cp google-services.json "$PROJECT_DIR/app/google-services.json"
 
       - name: Build APK
         run: |
-          cd project
-          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts -print -quit)")
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
