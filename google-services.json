@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1045768109448",
+    "project_id": "otz-chat",
+    "storage_bucket": "otz-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1045768109448:android:bf2a7526ea7d16e897ce3d",
+        "android_client_info": {
+          "package_name": "com.otzchat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHajLE15UYJqiIZPgfwHAQvbrqcoSwT4w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
