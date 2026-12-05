@@ -37,10 +37,13 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
-      - 
       - name: Print SHA fingerprints
         run: |
           APK=$(find project -name "app-debug.apk" -print -quit)
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
           keytool -printcert -jarfile "$APK"
 
       - name: Upload APK
