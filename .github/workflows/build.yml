@@ -37,13 +37,11 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
+      - 
       - name: Print SHA fingerprints
         run: |
-          keytool -list -v \
-            -keystore "$HOME/.android/debug.keystore" \
-            -alias androiddebugkey \
-            -storepass android \
-            -keypass android
+          APK=$(find project -name "app-debug.apk" -print -quit)
+          keytool -printcert -jarfile "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
