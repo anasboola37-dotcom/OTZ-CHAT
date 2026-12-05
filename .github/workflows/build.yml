@@ -21,29 +21,31 @@ jobs:
       - name: Extract Android project
         run: unzip -q "OTZ_CHAT_Android_Project (3).zip" -d project
 
-      - name: Add updated Gradle config
+      - name: Find project directory
         run: |
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
-          cp app-build.gradle.kts "$PROJECT_DIR/app/build.gradle.kts"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+
+      - name: Add Gradle config
+        run: cp app-build.gradle.kts "$PROJECT_DIR/app/build.gradle.kts"
 
       - name: Add Firebase configuration
+        run: cp google-services.json "$PROJECT_DIR/app/google-services.json"
+
+      - name: Add OTZ CHAT icon
         run: |
-          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
-          cp google-services.json "$PROJECT_DIR/app/google-services.json"
+          mkdir -p "$PROJECT_DIR/app/src/main/res/drawable"
+          cp otz_icon.png "$PROJECT_DIR/app/src/main/res/drawable/otz_icon.png"
+          cp AndroidManifest.xml "$PROJECT_DIR/app/src/main/AndroidManifest.xml"
 
       - name: Build APK
         run: |
-          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - name: Print SHA fingerprints
         run: |
-          APK=$(find project -name "app-debug.apk" -print -quit)
-          if [ -z "$APK" ]; then
-            echo "APK not found"
-            exit 1
-          fi
+          APK=$(find "$PROJECT_DIR" -name "app-debug.apk" -print -quit)
           keytool -printcert -jarfile "$APK"
 
       - name: Upload APK
