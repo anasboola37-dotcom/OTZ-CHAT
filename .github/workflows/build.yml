@@ -19,7 +19,7 @@ jobs:
           java-version: '17'
 
       - name: Extract Android project
-        run: unzip -q OTZ_CHAT_Android_Project.zip -d project
+        run: unzip -q "OTZ_CHAT_Android_Project (3).zip" -d project
 
       - name: Add updated Gradle config
         run: |
